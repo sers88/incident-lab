@@ -1,3 +1,6 @@
+const SEARCH_PARAM = "query";
+
 export function searchUrl(term) {
-  return `/api/search?q=${encodeURIComponent(term)}`;
+  const params = new URLSearchParams({ [SEARCH_PARAM]: term });
+  return `/api/search?${params}`;
 }
